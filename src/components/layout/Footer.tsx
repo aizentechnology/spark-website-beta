@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Facebook, Linkedin, Sparkles, Twitter, Youtube } from "lucide-react";
 import { Text } from "@/components/ui/Text";
 import { navItems, serviceItems } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
+import styles from "./Footer.module.css";
 
 function BrandMark() {
   return (
@@ -30,7 +32,7 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)]">
-      <div className="footer-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div className={cn(styles.footerGrid, "pointer-events-none absolute inset-0 opacity-40")} />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgb(245_166_35_/_0.18),_transparent_35%)]" />
 
       <div className="shell relative section-space grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">

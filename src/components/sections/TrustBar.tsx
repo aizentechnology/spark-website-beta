@@ -1,5 +1,7 @@
 import { Text } from "@/components/ui/Text";
 import { trustLogos } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
+import styles from "./TrustBar.module.css";
 
 export function TrustBar() {
   const repeatedLogos = [...trustLogos, ...trustLogos];
@@ -15,12 +17,15 @@ export function TrustBar() {
           Trusted by leading organizations
         </Text>
 
-        <div className="mask-fade-x overflow-hidden">
-          <div className="marquee-track">
+        <div className={cn(styles.maskFadeX, "overflow-hidden")}>
+          <div className={styles.marqueeTrack}>
             {repeatedLogos.map((logo, index) => (
               <div
                 key={`${logo}-${index}`}
-                className="stat-shimmer flex min-w-[11rem] items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-neutral-0)] px-6 py-4 text-[length:var(--text-sm)] font-semibold text-[var(--color-text-muted)] shadow-[var(--shadow-sm)]"
+                className={cn(
+                  styles.statShimmer,
+                  "flex min-w-[11rem] items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-neutral-0)] px-6 py-4 text-[length:var(--text-sm)] font-semibold text-[var(--color-text-muted)] shadow-[var(--shadow-sm)]",
+                )}
               >
                 {logo}
               </div>

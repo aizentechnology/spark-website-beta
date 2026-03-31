@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { Text } from "@/components/ui/Text";
 import { navItems } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
+import styles from "./Navbar.module.css";
 
 const mobileDelayClasses = [
   "delay-75",
@@ -111,7 +112,8 @@ export function Navbar() {
                     <button
                       type="button"
                       className={cn(
-                        "nav-link-underline inline-flex items-center gap-1 font-[family-name:var(--font-body)] text-[length:var(--text-sm)] font-medium transition-spark",
+                        styles.navLinkUnderline,
+                        "inline-flex items-center gap-1 font-[family-name:var(--font-body)] text-[length:var(--text-sm)] font-medium transition-spark",
                         isTransparent
                           ? "text-[var(--color-text-primary)]"
                           : "text-[var(--color-text-primary)]",
@@ -136,7 +138,8 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "nav-link-underline font-[family-name:var(--font-body)] text-[length:var(--text-sm)] font-medium transition-spark",
+                        styles.navLinkUnderline,
+                        "font-[family-name:var(--font-body)] text-[length:var(--text-sm)] font-medium transition-spark",
                         isTransparent
                           ? "text-[var(--color-text-primary)]"
                           : "text-[var(--color-text-primary)]",
